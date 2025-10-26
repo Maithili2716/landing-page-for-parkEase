@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEase // Parking. Simplified.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="metro-container">
+        <header class="main-header">
+            <span class="logo">PARK<span class="accent-purple">EASE</span></span>
+            <nav class="main-nav">
+                <a href="#download" class="nav-link cta-pulse">DOWNLOAD NOW</a>
+            </nav>
+        </header>
+
+        
+        <section class="hero-section problem-section" id="problem">
+            <div class="text-block">
+                <p class="section-tagline animate-fade-in" >PARKING. AN INDIAN URBAN CRISIS.</p>
+                <h1 class="headline-title animate-fade-in">STOP WASTING TIME. START DRIVING.</h1>
+                <p class="large-text animate-fade-in">
+                    <span class="time-waste-highlight">53 minutes wasted daily.</span> That’s the average time you spend circling, idling, and stressing over a parking spot. From high-street chaos to the deep frustration of blocked driveways and aggressive touts, the parking system is broken. 
+                    <span class="time-waste-highlight">It's not just an inconvenience. It's a hidden tax on your time, your fuel, and your patience.</span>
+                </p>
+                
+                <div class="image-wrapper frustration-image animate-fade-in" data-animation-delay="0.8">
+                             
+               </div>
+
+                <div class="status-box status-negative animate-fade-in">
+                    <p class="status-text">STATUS: UNAUTHORIZED DELAY. HIGH FRUSTRATION DETECTED.</p>
+                </div>
+                <a href="#solution" class="scroll-prompt animate-bounce" data-animation-delay="1.5">Discover the ParkEase Solution Below <span class="down-arrow">↓</span></a>
+            </div>
+        </section>
+        
+        <div class="section-divider"></div>
+
+        
+        <section class="solution-section" id="solution">
+            <div class="text-block centered-block">
+                <p class="section-tagline animate-fade-in">SOLUTION PROTOCOL INITIATED</p>
+                <h2 class="section-title animate-fade-in" data-animation-delay="0.5">A PROBLEM THIS BIG NEEDS A NETWORK.</h2>
+                <h3 class="sub-title animate-fade-in" data-animation-delay="0.8">Introducing <span class="time-waste-highlight">ParkEase</span>, the smart app that leverages the <span class="time-waste-highlight">sharing economy</span> to solve the parking crisis, instantly.</h3>
+                
+                <div class="image-wrapper solution-image animate-fade-in" data-animation-delay="1.2">
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="features-section">
+            <div class="feature-card driver-card animate-slide-in-left">
+                <h4 class="card-title">ACCESS_ZONE: THE DRIVER</h4>
+                <p class="card-desc">If you are frustrated by the system, use ParkEase to <span class="time-waste-highlight">locate and instantly book</span>the best, verified parking areas near you. Our geo-mapping is precise, and real-time updates mean no more circling. </p>
+                
+                <div class="card-image driver-use-image animate-fade-in" data-animation-delay="0.8">
+                    
+                </div>
+                <p class="security-note large-text"> <span class="time-waste-highlight">Security is paramount: Mandatory KYC verification </span>for all hosts ensures your vehicle is parked securely on verified, trustworthy premises.</p>
+            </div>
+
+            <div class="feature-card host-card animate-slide-in-right" >
+                <h4 class="card-title">EARN_ZONE: THE HOST</h4>
+                <p class="card-desc">If you have free space,a driveway, a reserved spot during office hours, or even a community space: <span class="time-waste-highlight">you have an asset. Turn that dead space into revenue.</span> </p>
+                
+                <div class="card-image host-earn-image animate-fade-in" data-animation-delay="1">
+               
+                </div>
+                <p class="security-note large-text">Generate income: Simply list your spot and <span class="time-waste-highlight">earn by charging on an hourly basis. ParkEase handles all booking, payment, and access logistics with ease.</span></p>
+            </div>
+        </section>
+        
+        
+        <section class="cta-section" id="download">
+            <div class="cta-box animate-scale-in">
+                <p class="cta-message">Join the movement for smarter parking.</p>
+                <p class="cta-final">Download the app to check more features and start your ParkEase experience today.</p>
+                <a href="YOUR_APP_DOWNLOAD_LINK" target="_blank" class="primary-cta-button final-cta-button">DOWNLOAD NOW ></a>
+                
+                <a href="YOUR_JOIN_MOVEMENT_LINK" target="_blank" class="join-movement-link animate-fade-in" data-animation-delay="0.5">Click here to learn more about joining the movement!</a>
+            </div>
+        </section>
+
+        
+        <footer class="main-footer">
+            <div class="contact-info">
+                <p class="footer-label">// SUPPORT_ACCESS // Contact & Legal:</p>
+                <p class="contact-detail"><span class="detail-label">EMAIL:</span> abc@parkease.com</p>
+                <p class="contact-detail"><span class="detail-label">PHONE:</span> 8777547075</p>
+            </div>
+            <p class="copyright-text">ParkEase // Parking Protocol V2.2 // © 2025</p>
+        </footer>
+    </div>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of item is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        // The elements already have their delay set via the data attribute
+                        const delay = parseFloat(target.dataset.animationDelay || 0);
+                        setTimeout(() => {
+                            target.classList.add('is-visible');
+                        }, delay * 1000); // Convert seconds to milliseconds
+                        observer.unobserve(target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with animation classes
+            document.querySelectorAll('.animate-fade-in, .animate-slide-in-left, .animate-slide-in-right, .animate-bounce, .animate-scale-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

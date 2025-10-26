@@ -1,0 +1,430 @@
+/* Color Definitions (Metro Blue/Purple/Black Scheme) */
+:root {
+     --bg-dark: #121212;          
+     --primary-blue: #0078D4;     
+     --accent-purple: #9900CC;    
+     --text-header: #FFFFFF;      
+     --text-body: #CCCCCC;        
+     --font-primary: 'Montserrat', sans-serif; 
+     --font-secondary: 'Roboto', sans-serif;   
+     --error-red: #FF4500;        
+ }
+ 
+ /* Global Reset and Body Styling */
+ body {
+     background-color: var(--bg-dark);
+     color: var(--text-body);
+     font-family: var(--font-secondary);
+     margin: 0;
+     padding: 0;
+     line-height: 1.6;
+     overflow-x: hidden; 
+ }
+ 
+ .metro-container {
+     max-width: 1200px;
+     margin: 0 auto;
+     padding: 0 40px;
+     perspective: 1000px; /* Define perspective for 3D effects on elements within */
+ }
+ 
+ /* Header & Navigation */
+ .main-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     padding: 25px 0;
+     border-bottom: 3px solid var(--primary-blue);
+     margin-bottom: 20px;
+ }
+ 
+ .logo {
+     font-family: var(--font-primary);
+     font-size: 2.2em;
+     font-weight: 900; 
+     color: var(--text-header);
+ }
+ 
+ .accent-purple {
+     color: var(--accent-purple);
+ }
+ 
+ /* CTA Button Styling (Lead Generation Focus) */
+ .cta-pulse {
+     border: none;
+     padding: 12px 25px;
+     background: var(--accent-purple);
+     color: var(--text-header);
+     text-decoration: none;
+     font-family: var(--font-primary);
+     font-weight: 700;
+     font-size: 1em;
+     transition: all 0.3s ease-in-out;
+     box-shadow: 0 0 15px var(--accent-purple);
+     border-radius: 3px; 
+     animation: ctaPulse 2s infinite alternate;
+ }
+ 
+ .cta-pulse:hover {
+     background: var(--primary-blue);
+     box-shadow: 0 0 20px var(--primary-blue);
+ }
+ 
+ @keyframes ctaPulse {
+     from { transform: scale(1); opacity: 0.9; }
+     to { transform: scale(1.03); opacity: 1; }
+ }
+ 
+ /* Main Content Sections */
+ section {
+     padding: 80px 0;
+     overflow: hidden; 
+ }
+ 
+ .text-block {
+     max-width: 900px;
+     margin: 0 auto;
+     text-align: center;
+ }
+ 
+ .section-tagline {
+     font-family: var(--font-primary);
+     font-size: 1.1em;
+     color: var(--primary-blue);
+     margin-bottom: 20px;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+ }
+ 
+ .headline-title {
+     font-family: var(--font-primary);
+     font-size: 3.8em; 
+     line-height: 1.1;
+     color: var(--text-header);
+     margin: 10px 0 40px;
+     text-transform: uppercase;
+ }
+ 
+ .large-text {
+     font-size: 1.3em;
+     color: var(--text-body);
+     margin: 30px 0;
+     max-width: 800px;
+     margin-left: auto;
+     margin-right: auto;
+ }
+ 
+ /* New Style for highlighting the key pain point */
+ .time-waste-highlight {
+     font-size: 1.4em; /* Make it significantly larger than body text */
+     font-weight: 900; /* Extra bold */
+     color: var(--accent-purple); /* Use the accent color to draw the eye */
+     display: inline; /* Keep it inline with the rest of the paragraph */
+ }
+ 
+ /* --- IMAGE STYLING --- */
+ .image-wrapper {
+     width: 100%;
+     max-width: 700px; 
+     margin: 40px auto;
+     height: 350px; 
+     background-color: #2a2a2a; 
+     background-repeat: no-repeat;
+     background-position: center;
+     background-size: cover; 
+     
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     color: var(--text-body);
+     font-size: 1.2em;
+     border: 3px solid var(--primary-blue);
+     box-shadow: 0 0 10px rgba(0, 120, 212, 0.5);
+     transform-style: preserve-3d; /* Crucial for 3D transforms */
+ }
+ 
+ /* Frustration Image: Use an image of congested Indian traffic or a frustrated driver */
+ .frustration-image {
+     border-color: var(--error-red);
+     box-shadow: 0 0 15px rgba(255, 69, 0, 0.8);
+     background-color: #251010;
+     /* >>> REPLACE THIS URL WITH YOUR IMAGE URL <<< */
+     background-image: url('messyparking.jpeg'); 
+     /* Apply the 3D rotation animation */
+     animation: rotate3DFrustration 8s ease-in-out infinite alternate; 
+ }
+ 
+ /* KEYFRAMES FOR 3D ROTATION */
+ @keyframes rotate3DFrustration {
+     0% {
+         transform: rotateY(0deg) rotateX(0deg);
+     }
+     25% {
+         transform: rotateY(6deg) rotateX(4deg); /* Slight tilt right, slight upward */
+     }
+     50% {
+         transform: rotateY(0deg) rotateX(0deg);
+     }
+     75% {
+         transform: rotateY(-6deg) rotateX(-4deg); /* Slight tilt left, slight downward */
+     }
+     100% {
+         transform: rotateY(0deg) rotateX(0deg);
+     }
+ }
+ 
+ 
+ /* Solution Image: Use an image of a clean map on a phone or a smart parking sign */
+ .solution-image {
+     /* >>> REPLACE THIS URL WITH YOUR IMAGE URL <<< */
+     background-image: url('cleanparking.jpeg');
+ }
+ 
+ .card-image {
+     width: 100%;
+     max-width: 300px;
+     height: 200px;
+     margin: 20px auto;
+     background-color: #2a2a2a;
+     background-repeat: no-repeat;
+     background-position: center;
+     background-size: cover;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     color: var(--text-body);
+     font-size: 1em;
+     border: 2px solid var(--accent-purple);
+     box-shadow: 0 0 8px rgba(153, 0, 204, 0.5);
+ }
+ 
+ /* Driver Use Image: Image of someone using the app to book/scan */
+ .driver-use-image {
+     /* >>> REPLACE THIS URL WITH YOUR IMAGE URL <<< */
+     background-image: url('gps.jpeg');
+ }
+ 
+ /* Host Earn Image: Image of a phone screen showing money earned/transaction complete */
+ .host-earn-image {
+     /* >>> REPLACE THIS URL WITH YOUR IMAGE URL <<< */
+     background-image: url('payment.jpeg');
+ }
+ /* --- END IMAGE STYLING --- */
+ 
+ 
+ /* Frustration Status Box */
+ .status-box {
+     padding: 15px;
+     border: 2px solid var(--error-red); 
+     background: rgba(255, 69, 0, 0.1);
+     text-align: center;
+     margin: 40px auto;
+     max-width: 700px;
+     box-shadow: 0 0 12px var(--error-red);
+ }
+ 
+ .status-negative .status-text {
+     color: var(--error-red);
+     font-weight: 700;
+     font-size: 1.2em;
+     font-family: var(--font-primary);
+ }
+ 
+ .scroll-prompt {
+     text-align: center;
+     font-size: 1.1em;
+     color: var(--accent-purple);
+     margin-top: 50px;
+     font-weight: bold;
+     text-decoration: none;
+     display: inline-block;
+ }
+ 
+ .down-arrow {
+     display: block;
+     font-size: 2.5em;
+     line-height: 0.8;
+ }
+ 
+ @keyframes downArrowMove {
+     0%, 100% { transform: translateY(0); }
+     50% { transform: translateY(10px); }
+ }
+ 
+ /* Divider */
+ .section-divider {
+     height: 1px;
+     background: linear-gradient(to right, transparent, var(--primary-blue), transparent);
+     margin: 80px 0;
+     opacity: 0.5;
+ }
+ 
+ /* Solution Section */
+ .solution-section {
+     text-align: center;
+ }
+ 
+ .section-title {
+     font-family: var(--font-primary);
+     font-size: 3em;
+     color: var(--text-header);
+ }
+ 
+ .sub-title {
+     font-size: 1.5em;
+     color: var(--primary-blue);
+     margin-top: 15px;
+     font-weight: 400;
+ }
+ 
+ /* Feature Cards (Host & Driver) */
+ .features-section {
+     display: flex;
+     gap: 40px;
+     flex-wrap: wrap; 
+     justify-content: center;
+ }
+ 
+ .feature-card {
+     flex: 1;
+     min-width: 300px; 
+     padding: 30px;
+     border-left: 5px solid var(--accent-purple); 
+     background: #1e1e1e; 
+     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+     transition: transform 0.3s, box-shadow 0.3s;
+ }
+ 
+ .feature-card:hover {
+     transform: translateY(-5px);
+     box-shadow: 0 15px 30px rgba(153, 0, 204, 0.3);
+ }
+ 
+ .card-title {
+     font-family: var(--font-primary);
+     font-size: 1.8em;
+     color: var(--accent-purple);
+     border-bottom: 1px solid var(--primary-blue);
+     padding-bottom: 10px;
+     margin-top: 0;
+     margin-bottom: 20px;
+ }
+ 
+ .security-note {
+     font-size: 0.9em;
+     color: var(--primary-blue);
+     font-weight: 700;
+     margin-top: 20px;
+ }
+ 
+ /* Final CTA Section */
+ .cta-box {
+     background: #1e1e1e;
+     border: 2px solid var(--accent-purple);
+     padding: 40px;
+     max-width: 800px;
+     margin: 0 auto;
+     box-shadow: 0 0 25px rgba(153, 0, 204, 0.5);
+ }
+ 
+ .cta-message {
+     font-family: var(--font-primary);
+     font-size: 2em;
+     color: var(--text-header);
+     margin-bottom: 10px;
+ }
+ 
+ .cta-final {
+     font-size: 1.2em;
+     color: var(--primary-blue);
+     margin-bottom: 30px;
+ }
+ 
+ .primary-cta-button {
+     text-decoration: none;
+     font-family: var(--font-primary);
+     font-size: 1.5em;
+     padding: 18px 45px;
+     background: var(--accent-purple);
+     color: var(--text-header);
+     border: none;
+     font-weight: 700;
+     display: inline-block;
+     transition: background 0.3s, box-shadow 0.3s;
+     border-radius: 3px;
+     margin-bottom: 20px;
+ }
+ 
+ .primary-cta-button:hover {
+     background: var(--primary-blue);
+     box-shadow: 0 0 20px var(--primary-blue);
+ }
+ 
+ .join-movement-link {
+     display: block;
+     color: var(--primary-blue);
+     text-decoration: none;
+     font-family: var(--font-secondary);
+     font-size: 1em;
+     margin-top: 15px;
+     transition: color 0.3s;
+ }
+ 
+ .join-movement-link:hover {
+     color: var(--accent-purple);
+ }
+ 
+ /* Footer Styling */
+ .main-footer {
+     padding: 20px 0;
+     border-top: 1px solid var(--text-body);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     font-size: 0.9em;
+     margin-top: 40px;
+     color: var(--text-body);
+ }
+ 
+ .footer-label {
+     color: var(--primary-blue);
+     font-weight: 700;
+     margin-bottom: 5px;
+ }
+ 
+ .detail-label {
+     color: var(--accent-purple);
+     margin-right: 5px;
+     font-weight: bold;
+ }
+ 
+ .copyright-text {
+     color: rgba(255, 255, 255, 0.4);
+ }
+ 
+ /* --- Animation Classes (Initial State - Hidden) --- */
+ .animate-fade-in,
+ .animate-slide-in-left,
+ .animate-slide-in-right,
+ .animate-bounce,
+ .animate-scale-in {
+     opacity: 0;
+     will-change: opacity, transform; 
+     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+ }
+ 
+ /* --- Animation Classes (Visible State) --- */
+ .is-visible {
+     opacity: 1;
+     transform: none; 
+ }
+ 
+ /* Initial slide transforms (before visibility) */
+ .animate-slide-in-left { transform: translateX(-50px); }
+ .animate-slide-in-right { transform: translateX(50px); }
+ .animate-scale-in { transform: scale(0.9); }
+ 
+ /* Keep the bounce effect running on the scroll prompt */
+ .animate-bounce.is-visible {
+     animation: downArrowMove 1.5s infinite; 
+ }
